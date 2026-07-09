@@ -1,0 +1,8 @@
+EventStaff sync server listening on http://0.0.0.0:8080
+127.0.0.1 - "GET /assignments HTTP/1.1" 200 -
+127.0.0.1 - "GET /assignments HTTP/1.1" 200 -
+127.0.0.1 - "POST /assignments HTTP/1.1" 200 -
+127.0.0.1 - "POST /assignments HTTP/1.1" 200 -
+127.0.0.1 - "GET /assignments HTTP/1.1" 200 -
+127.0.0.1 - "GET /assignments HTTP/1.1" 200 -
+127.0.0.1 - "GET /assignments HTTP/1.1" 200 -

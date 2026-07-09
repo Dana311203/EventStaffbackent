@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="eventstaff_primary">#006D77</color>
+    <color name="eventstaff_primary_dark">#003E46</color>
+    <color name="eventstaff_accent">#D8A23D</color>
+    <color name="eventstaff_background">#F4F6F8</color>
+    <color name="eventstaff_surface">#FFFFFFFF</color>
+    <color name="eventstaff_text">#17212B</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

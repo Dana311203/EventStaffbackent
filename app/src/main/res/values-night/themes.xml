@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Actividad_10" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/eventstaff_primary</item>
+        <item name="colorPrimaryVariant">@color/eventstaff_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/eventstaff_accent</item>
+        <item name="colorSecondaryVariant">@color/eventstaff_accent</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:navigationBarColor">@color/eventstaff_background</item>
+        <item name="android:statusBarColor">@color/eventstaff_background</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
