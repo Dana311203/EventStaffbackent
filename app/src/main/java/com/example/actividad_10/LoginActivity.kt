@@ -1,6 +1,8 @@
 package com.example.actividad_10
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
@@ -24,6 +26,8 @@ class LoginActivity : AppCompatActivity() {
 
     private var selectedRole = 0
     private lateinit var roleChips: List<MaterialCardView>
+    private var pendingBiometricUser = ""
+    private var pendingBiometricRole = ""
 
     private val googleSignInLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -35,6 +39,16 @@ class LoginActivity : AppCompatActivity() {
             goToClient()
         } else {
             showGoogleError()
+        }
+    }
+
+    private val biometricPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            performBiometricAuth()
+        } else {
+            showBiometricError("Permiso de biometria denegado")
         }
     }
 
@@ -244,6 +258,31 @@ class LoginActivity : AppCompatActivity() {
 
         container.addView(loginBtn)
 
+        val fingerprintBtn = MaterialButton(this).apply {
+            text = "  Iniciar sesion con huella"
+            isAllCaps = false
+            minHeight = dp(50)
+            cornerRadius = dp(10)
+            setTextColor(Color.WHITE)
+            backgroundTintList = ColorStateList.valueOf(UiColors.PrimaryDark)
+            rippleColor = ColorStateList.valueOf(UiColors.Primary)
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = dp(8) }
+
+            setOnClickListener {
+                val username = nameInput.editText?.text?.toString()?.trim().orEmpty()
+                if (username.isBlank()) {
+                    nameInput.error = "Ingresa tu nombre primero"
+                    return@setOnClickListener
+                }
+                nameInput.error = null
+                launchBiometric(username, roles[selectedRole])
+            }
+        }
+        container.addView(fingerprintBtn)
+
         card.addView(container)
         return card
     }
@@ -341,6 +380,50 @@ class LoginActivity : AppCompatActivity() {
                 setTypeface(typeface, Typeface.BOLD)
             }
             addView(text)
+        }
+    }
+
+    private fun launchBiometric(username: String, role: String) {
+        pendingBiometricUser = username
+        pendingBiometricRole = role
+
+        if (checkSelfPermission(Manifest.permission.USE_BIOMETRIC) == PackageManager.PERMISSION_GRANTED) {
+            performBiometricAuth()
+        } else {
+            biometricPermissionLauncher.launch(Manifest.permission.USE_BIOMETRIC)
+        }
+    }
+
+    private fun performBiometricAuth() {
+        if (!BiometricHelper.canAuthenticate(this)) {
+            showBiometricError("El dispositivo no soporta autenticacion biométrica")
+            return
+        }
+
+        BiometricHelper.authenticate(
+            activity = this,
+            title = "Autenticacion biométrica",
+            subtitle = "Verifica tu identidad con tu huella digital",
+            onSuccess = {
+                storage.saveLoginUser(pendingBiometricUser, pendingBiometricRole, "Staff")
+                goToMain()
+            },
+            onError = { msg -> showBiometricError(msg) },
+            onFailed = {
+                showBiometricError("Huella no reconocida. Intenta de nuevo.")
+            }
+        )
+    }
+
+    private fun showBiometricError(msg: String) {
+        com.google.android.material.snackbar.Snackbar.make(
+            findViewById(android.R.id.content),
+            msg,
+            com.google.android.material.snackbar.Snackbar.LENGTH_LONG
+        ).apply {
+            setBackgroundTint(UiColors.PrimaryDark)
+            setTextColor(Color.WHITE)
+            show()
         }
     }
 
