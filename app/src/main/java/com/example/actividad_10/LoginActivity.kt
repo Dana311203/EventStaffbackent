@@ -26,6 +26,11 @@ class LoginActivity : AppCompatActivity() {
 
     private var selectedRole = 0
     private lateinit var roleChips: List<MaterialCardView>
+
+    private val validStaffNames = listOf(
+        "Ana Lopez", "Carlos Ruiz", "Sofia Perez",
+        "Miguel Torres", "Lucia Gomez"
+    )
     private var pendingBiometricUser = ""
     private var pendingBiometricRole = ""
 
@@ -250,6 +255,11 @@ class LoginActivity : AppCompatActivity() {
                     return@setOnClickListener
                 }
 
+                if (!isValidStaffName(username)) {
+                    nameInput.error = "Nombre o correo incorrecto"
+                    return@setOnClickListener
+                }
+
                 nameInput.error = null
                 storage.saveLoginUser(username, roleName, "Staff")
                 goToMain()
@@ -275,6 +285,10 @@ class LoginActivity : AppCompatActivity() {
                 val username = nameInput.editText?.text?.toString()?.trim().orEmpty()
                 if (username.isBlank()) {
                     nameInput.error = "Ingresa tu nombre primero"
+                    return@setOnClickListener
+                }
+                if (!isValidStaffName(username)) {
+                    nameInput.error = "Nombre o correo incorrecto"
                     return@setOnClickListener
                 }
                 nameInput.error = null
@@ -355,6 +369,10 @@ class LoginActivity : AppCompatActivity() {
             setTextColor(Color.WHITE)
             show()
         }
+    }
+
+    private fun isValidStaffName(name: String): Boolean {
+        return validStaffNames.any { it.equals(name, ignoreCase = true) }
     }
 
     private fun roleButton(label: String, selected: Boolean): MaterialCardView {
